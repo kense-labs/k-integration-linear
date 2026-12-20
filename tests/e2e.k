@@ -19,5 +19,11 @@ fn main() {
     // 03: isolated replay
     let p3 = integration_linear::list_issues(5, 5, 10, 200, 0);
     assert(p3.ok && p3.items == 0 && !p3.has_next_page);
+    // diagnostic coverage
+    assert(integration_linear::linear_diagnostic(0) == "ok");
+    assert(integration_linear::linear_diagnostic(1) == "invalid_page_size_or_cursor");
+    assert(integration_linear::linear_diagnostic(2) == "linear_rate_limited");
+    assert(integration_linear::linear_diagnostic(99) == "unknown_linear_error");
+    assert(integration_linear::linear_diagnostic(-1) == "unknown_linear_error");
     print("E2E OK");
 }
