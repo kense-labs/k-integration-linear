@@ -1,6 +1,6 @@
 namespace integration_linear;
 import std;
-import .internal.core;
+import .internal.integration_linear_core;
 
 struct IssuesPage {
     ok:              bool = false,
@@ -32,7 +32,7 @@ fn list_issues(
         let w = if retry_after > 0 { retry_after } else { 1 };
         return IssuesPage { ok: false, rc: 2, retry_after_sec: w, .. };
     }
-    let take = core::min_i64(total - after_cursor, page_size);
+    let take = integration_linear_core::min_i64(total - after_cursor, page_size);
     let has_next = after_cursor + take < total;
     return IssuesPage {
         ok:              true,
