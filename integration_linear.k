@@ -11,14 +11,14 @@ struct IssuesPage {
     retry_after_sec: i64  = 0,
 }
 
-fn linear_diagnostic(rc: i64) -> const u8[:] {
+inline fn linear_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_page_size_or_cursor"; }
     if rc == 2 { return "linear_rate_limited"; }
     return "unknown_linear_error";
 }
 
-fn list_issues(
+inline fn list_issues(
     total:        i64,
     after_cursor: i64,
     page_size:    i64,
